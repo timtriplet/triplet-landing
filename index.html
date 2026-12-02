@@ -5,32 +5,69 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="Triple T – 8 Jahre Finanztracking, echte Zahlen, dokumentierte Entscheidungen.">
     <title>Triple T – Personal Finance</title>
+    <script>
+    // Theme vor dem ersten Rendern setzen (kein Aufblitzen): gespeicherte Wahl, sonst System-Einstellung.
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
     <link rel="apple-touch-icon" href="images/apple-touch-icon.png">
 </head>
 <body>
-    <main>
-        <!-- Hero Section: Bild links, Text rechts -->
+    <header class="site-header">
+        <div class="site-header-inner">
+            <a href="#top" class="site-brand">Triple <span>T</span></a>
+            <nav class="site-nav" aria-label="Hauptnavigation">
+                <a href="#ueber-mich">Über mich</a>
+                <a href="#depot">Depot</a>
+                <a href="#videos">Videos</a>
+            </nav>
+            <a href="https://youtube.com/@TimTripleT" class="site-yt" target="_blank" rel="noopener">YouTube <span aria-hidden="true">↗</span></a>
+            <button type="button" class="theme-toggle" aria-label="Dunkles Design aktivieren">
+                <svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z" fill="currentColor"/></svg>
+                <svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><circle cx="12" cy="12" r="4.5" fill="currentColor"/><g stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M4.9 4.9l1.8 1.8M17.3 17.3l1.8 1.8M4.9 19.1l1.8-1.8M17.3 6.7l1.8-1.8"/></g></svg>
+            </button>
+        </div>
+    </header>
+
+    <main id="top">
+        <!-- Hero Section (v3.0): Text links, Foto rechts in Bildkarte mit Mint-Fläche -->
         <section class="hero">
-            <div class="hero-image">
-                <img src="images/tim.jpg" alt="Tim, Inhaber von Triple T" loading="eager">
-            </div>
             <div class="hero-content">
-                <h1>Triple T</h1>
-                <p class="subtitle">Echte Zahlen. Echte Entscheidungen. Kein Ratgeber</p>
+                <p class="hero-pill"><span class="hero-pill-dot" aria-hidden="true"></span>Echte Zahlen. Echte Entscheidungen. Kein Ratgeber.</p>
+                <h1>Mein Weg in Finanzen und Karriere, mit echten Zahlen.</h1>
                 <p class="description">
-                    Hi ich bin Tim, 26 und dokumentiere bei Triple T meinen Werdegang in Finanzen und Karriere. Dich erwarten Budget-Videos (Planung + Abschluss), Depot-Videos, Entscheidungen und Erfahrungen. Mit echten Zahlen aus 8 Jahren Historie. Ohne Schönrechnen.
+                    Hi, ich bin Tim, 26. Bei Triple T dokumentiere ich Budget, Depot und die Entscheidungen dahinter. 8 Jahre Historie, ohne Schönrechnen.
                 </p>
                 <div class="cta-section">
-                    <a href="https://youtube.com/@TimTripleT" class="btn" target="_blank" rel="noopener">YouTube Kanal</a>
+                    <a href="#depot" class="btn">Zum Live-Depot <span aria-hidden="true">↓</span></a>
+                    <a href="https://youtube.com/@TimTripleT" class="btn btn-secondary" target="_blank" rel="noopener">Neueste Videos <span aria-hidden="true">↗</span></a>
+                </div>
+            </div>
+            <div class="hero-media">
+                <div class="hero-image">
+                    <picture>
+                        <source type="image/webp"
+                                srcset="images/tim-600.webp 600w, images/tim-900.webp 900w"
+                                sizes="(max-width: 900px) 90vw, 440px">
+                        <img src="images/tim.jpg" alt="Tim, Inhaber von Triple T" width="2126" height="2835" loading="eager">
+                    </picture>
                 </div>
             </div>
         </section>
 
+        <hr class="section-divider">
+
         <!-- Bio Section mit Timeline -->
-        <section class="bio">
+        <section class="bio" id="ueber-mich">
             <div class="bio-intro">
                 <h2>Volksbank-Stammkunde. Studienwechsel. Sechsstelliges Depot.</h2>
                 <p class="bio-lead">
@@ -128,21 +165,34 @@
                         <p>Gehalt weiter gesteigert. Frech verhandelt, aber auch geliefert. Depot wird aufgeräumt, Strategie geschärft, Kredit wird getilgt. Und: <strong>Start von Triple T auf YouTube.</strong></p>
                     </div>
                 </div>
+
+                <div class="timeline-item upcoming">
+                    <div class="timeline-marker"></div>
+                    <div class="timeline-year">2027</div>
+                    <div class="timeline-content">
+                        <h3>Ausblick</h3>
+                        <p>Gehalt in Verhandlungen, Karriere geht weiter, YouTube-Kanal läuft bald wieder an.</p>
+                    </div>
+                </div>
             </div>
         </section>
-        <!-- Depot Section: bewusst externer Link statt Embed (kein Drittanbieter-
-     Load beim Seitenaufruf, kein DSE-Update nötig). -->
-        <section class="depot">
-            <div class="depot-card">
-                <div class="depot-text">
-                    <h2>Mein Depot — live bei Parqet</h2>
-                    <p>Alle Positionen, echte Gewichtung, öffentlich einsehbar.
-                       Die Einordnung dazu gibt's in der Depotanalyse auf YouTube.</p>
-                </div>
-                <a href="https://app.parqet.com/p/6696b20dc289b42f5ff4af2f"
-                   class="btn" target="_blank" rel="noopener">Zum Depot →</a>
+        <!-- Depot Section (v3.0): Parqet-Iframe mit Klick-to-Load (wie Videos).
+             Vor dem Klick kein Kontakt zu Parqet. Portfolio-URL nur in data-parqet-url pflegen. -->
+        <section class="depot" id="depot">
+            <div class="depot-head">
+                <h2>Mein Depot, live bei Parqet.</h2>
+                <p>Alle Positionen und ihre Gewichtung, direkt hier auf der Seite. Die Einordnung dazu gibt es in den Depot-Videos.</p>
             </div>
-            <p class="depot-note">Externer Link — öffnet app.parqet.com.</p>
+            <div class="depot-frame" data-parqet-url="https://app.parqet.com/p/6696b20dc289b42f5ff4af2f">
+                <div class="depot-consent">
+                    <p class="depot-consent-label">Externer Inhalt von Parqet</p>
+                    <h3>Depot hier anzeigen</h3>
+                    <p>Erst nach Klick wird eine Verbindung zu Parqet aufgebaut. Dabei können technische Daten wie deine IP-Adresse an Parqet übertragen werden.</p>
+                    <button type="button" class="btn depot-load">Depot laden</button>
+                    <p class="depot-alt">Oder <a href="https://app.parqet.com/p/6696b20dc289b42f5ff4af2f" target="_blank" rel="noopener">direkt bei Parqet öffnen&nbsp;↗</a> · <a href="datenschutz.html">Datenschutz</a></p>
+                </div>
+            </div>
+            <p class="depot-note">Darstellung über Parqet, Kurse können zeitverzögert sein. Meine persönliche Dokumentation, keine Anlageberatung.</p>
         </section>
 
         <!-- Video Section: Klick-to-Load-Fassade (DSGVO-freundlich).
@@ -153,7 +203,7 @@
              Neues Video ergänzen = einen video-facade-Block kopieren,
              data-video-id + data-video-title anpassen, Thumbnail nach
              images/ legen, ältestes Video-Element entfernen. -->
-        <section class="videos">
+        <section class="videos" id="videos">
             <h2>Die Videos</h2>
             <div class="video-grid">
                 <div class="video-item">
@@ -224,6 +274,24 @@
     </footer>
 
     <script>
+    // Dark-/Light-Mode-Umschalter: Wahl wird im Browser gespeichert (localStorage, kein Cookie).
+    (function () {
+        var btn = document.querySelector('.theme-toggle');
+        if (!btn) return;
+        function sync() {
+            var dark = document.documentElement.getAttribute('data-theme') === 'dark';
+            btn.setAttribute('aria-pressed', dark ? 'true' : 'false');
+            btn.setAttribute('aria-label', dark ? 'Helles Design aktivieren' : 'Dunkles Design aktivieren');
+        }
+        btn.addEventListener('click', function () {
+            var next = document.documentElement.getAttribute('data-theme') === 'dark' ? 'light' : 'dark';
+            document.documentElement.setAttribute('data-theme', next);
+            try { localStorage.setItem('theme', next); } catch (e) {}
+            sync();
+        });
+        sync();
+    })();
+
     // Klick-to-Load: Iframe (youtube-nocookie) erst nach Klick einsetzen.
     document.querySelectorAll('.video-facade').forEach(function (facade) {
         facade.querySelector('.video-play').addEventListener('click', function () {
@@ -237,6 +305,32 @@
             iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
             facade.replaceChildren(iframe);
             facade.classList.add('is-playing');
+        });
+    });
+
+    // Klick-to-Load: Parqet-Depot erst nach Klick laden, "Schließen" stellt die Fassade wieder her.
+    document.querySelectorAll('.depot-frame').forEach(function (frame) {
+        var consent = frame.querySelector('.depot-consent');
+        frame.querySelector('.depot-load').addEventListener('click', function () {
+            var bar = document.createElement('div');
+            bar.className = 'depot-bar';
+            var label = document.createElement('strong');
+            label.textContent = 'Öffentliches Parqet-Depot';
+            var close = document.createElement('button');
+            close.type = 'button';
+            close.textContent = 'Schließen';
+            bar.append(label, close);
+            var iframe = document.createElement('iframe');
+            iframe.src = frame.dataset.parqetUrl;
+            iframe.title = 'Öffentliches Depot von Tim bei Parqet';
+            iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+            iframe.allow = 'fullscreen';
+            frame.replaceChildren(bar, iframe);
+            frame.classList.add('is-loaded');
+            close.addEventListener('click', function () {
+                frame.replaceChildren(consent);
+                frame.classList.remove('is-loaded');
+            });
         });
     });
     </script>

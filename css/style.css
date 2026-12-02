@@ -35,6 +35,33 @@
     /* Akzent-Tints */
     --highlight: rgba(0, 166, 147, 0.08);
     --highlight-strong: rgba(0, 166, 147, 0.14);
+
+    /* Fester Hover-Ton für Buttons mit weißer Schrift (in beiden Modi) */
+    --btn-hover: #0E8074;
+    --header-bg: rgba(244, 246, 245, 0.9);
+    color-scheme: light;
+}
+
+/* === DARK MODE (v3.0) – per Umschalter oben rechts, Standard = System === */
+:root[data-theme="dark"] {
+    --mint-dark: #3CC9B6;
+    --mint-deep: #7FE0D2;
+
+    --bg: #0F1715;
+    --bg-card: #16211E;
+
+    --text: #E8EFED;
+    --text-muted: #A9B7B3;
+    --text-dim: #8A9995;
+
+    --border: #263330;
+    --border-strong: #3A4A46;
+
+    --highlight: rgba(0, 166, 147, 0.12);
+    --highlight-strong: rgba(0, 166, 147, 0.22);
+
+    --header-bg: rgba(15, 23, 21, 0.88);
+    color-scheme: dark;
 }
 
 html {
@@ -71,12 +98,110 @@ button:focus-visible {
 }
 
 /* === HERO SECTION (mit Grid-Look) === */
+/* === SITE HEADER (v3.0) === */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--header-bg);
+    -webkit-backdrop-filter: blur(8px);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--border);
+}
+
+.site-header-inner {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 0 2rem;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    gap: 1.5rem;
+}
+
+.site-brand {
+    font-size: 1.15rem;
+    font-weight: 800;
+    color: var(--text);
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-brand span {
+    color: var(--mint);
+}
+
+.site-nav {
+    display: flex;
+    gap: 1.25rem;
+    margin-left: auto;
+    font-size: 0.95rem;
+}
+
+.site-nav a {
+    color: var(--text-muted);
+    text-decoration: none;
+}
+
+.site-nav a:hover {
+    color: var(--mint-dark);
+}
+
+.site-yt {
+    border: 1.5px solid var(--mint);
+    border-radius: 8px;
+    padding: 0.3rem 0.75rem;
+    color: var(--mint-dark);
+    font-weight: 600;
+    font-size: 0.875rem;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.site-yt:hover {
+    background: var(--mint);
+    color: #FFFFFF;
+}
+
+.theme-toggle {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 36px;
+    height: 36px;
+    border: 1.5px solid var(--border-strong);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--text);
+    cursor: pointer;
+}
+
+.theme-toggle:hover {
+    border-color: var(--mint);
+    color: var(--mint-dark);
+}
+
+.theme-toggle .icon-sun,
+:root[data-theme="dark"] .theme-toggle .icon-moon {
+    display: none;
+}
+
+:root[data-theme="dark"] .theme-toggle .icon-sun {
+    display: block;
+}
+
+/* Anker-Ziele nicht unter dem Sticky-Header verstecken */
+section[id] {
+    scroll-margin-top: 80px;
+}
+
+/* === HERO (v3.0): Text links, Bildkarte rechts === */
 .hero {
     display: grid;
-    grid-template-columns: 280px 1fr;
-    gap: 3rem;
+    grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+    gap: 4rem;
     align-items: center;
-    margin-bottom: 5rem;
+    margin-bottom: 3rem;
     animation: fadeIn 0.8s ease-out;
 }
 
@@ -91,49 +216,92 @@ button:focus-visible {
     }
 }
 
-.hero-image {
-    width: 280px;
-    height: 280px;
-    border-radius: 16px;
-    overflow: hidden;
-    box-shadow: 0 12px 32px rgba(23, 37, 42, 0.12);
-    position: relative;
+.hero-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid var(--border);
     background: var(--bg-card);
+    border-radius: 99px;
+    padding: 0.3rem 0.8rem;
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.hero-pill-dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--mint);
+    box-shadow: 0 0 0 4px var(--highlight);
+}
+
+.hero-content h1 {
+    font-size: clamp(2.25rem, 5vw, 3.5rem);
+    font-weight: 700;
+    margin: 1.1rem 0 1rem;
+    letter-spacing: -0.02em;
+    color: var(--text);
+    line-height: 1.05;
+}
+
+.description {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 1.75rem;
+    line-height: 1.7;
+    max-width: 540px;
+}
+
+/* Bildkarte: Mint-Fläche versetzt hinter dem Foto */
+.hero-media {
+    position: relative;
+    padding: 0 0 22px 22px;
+    width: 100%;
+    max-width: 440px;
+    justify-self: end;
+}
+
+.hero-media::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    width: 78%;
+    height: 82%;
+    background: var(--mint);
+    border-radius: 22px;
+}
+
+.hero-image {
+    position: relative;
+    aspect-ratio: 3 / 4;
+    border-radius: 22px;
+    overflow: hidden;
+    background: #1b1b1b;
+    border: 1px solid var(--border);
+    box-shadow: 0 12px 32px rgba(23, 37, 42, 0.12);
+}
+
+.hero-image picture {
+    display: block;
+    height: 100%;
 }
 
 .hero-image img {
     width: 100%;
     height: 100%;
     object-fit: cover;
-    /* Bild-Ausschnitt: 2. Wert = vertikale Position.
-       0% = Bild ganz oben ausrichten, 50% = Mitte (Standard).
-       Kleinerer Wert schiebt den sichtbaren Ausschnitt nach oben. */
-    object-position: 50% 75%;
+    /* Foto (3:4) in 3:4-Karte: nichts wird abgeschnitten.
+       Bei abweichendem Format bleibt das Gesicht im oberen Drittel. */
+    object-position: 50% 30%;
     display: block;
 }
 
-.hero-content h1 {
-    font-size: 3rem;
-    font-weight: 700;
-    margin-bottom: 0.75rem;
-    letter-spacing: -0.02em;
-    color: var(--text);
-    line-height: 1.1;
-}
-
-.subtitle {
-    font-size: 1.35rem;
-    color: var(--mint-dark);
-    margin-bottom: 1.25rem;
-    font-weight: 600;
-}
-
-.description {
-    font-size: 1rem;
-    color: var(--text-muted);
-    margin-bottom: 1.5rem;
-    line-height: 1.8;
-    max-width: 540px;
+.section-divider {
+    border: 0;
+    border-top: 1px solid var(--border);
+    margin: 0 0 3.5rem;
 }
 
 .cta-section {
@@ -157,10 +325,19 @@ button:focus-visible {
 }
 
 .btn:hover {
-    background: var(--mint-dark);
-    border-color: var(--mint-dark);
+    background: var(--btn-hover);
+    border-color: var(--btn-hover);
     transform: translateY(-2px);
     box-shadow: 0 10px 25px rgba(0, 166, 147, 0.3);
+}
+
+.btn-secondary {
+    background: transparent;
+    color: var(--mint-dark);
+}
+
+.btn-secondary:hover {
+    color: #FFFFFF;
 }
 
 /* === BIO SECTION === */
@@ -276,6 +453,18 @@ button:focus-visible {
     border-color: var(--mint);
     box-shadow: 0 0 0 5px var(--highlight-strong);
     animation: pulse 2s ease-in-out infinite;
+}
+
+/* Ausblick (kommendes Jahr): gestrichelt, Marker hohl */
+.timeline-item.upcoming {
+    border-style: dashed;
+    border-color: var(--border-strong);
+    background: transparent;
+}
+
+.timeline-item.upcoming .timeline-marker {
+    border-style: dashed;
+    border-color: var(--mint);
 }
 
 @keyframes pulse {
@@ -483,17 +672,9 @@ footer a:hover {
         margin-bottom: 3rem;
     }
 
-    .hero-image {
-        width: 200px;
-        height: 200px;
-    }
-
-    .hero-content h1 {
-        font-size: 2.25rem;
-    }
-
-    .subtitle {
-        font-size: 1.15rem;
+    .hero-media {
+        max-width: 380px;
+        justify-self: start;
     }
 
     .bio-intro h2,
@@ -512,17 +693,8 @@ footer a:hover {
         padding: 1.5rem 1rem 1rem;
     }
 
-    .hero-image {
-        width: 160px;
-        height: 160px;
-    }
-
-    .hero-content h1 {
-        font-size: 1.85rem;
-    }
-
-    .subtitle {
-        font-size: 1.05rem;
+    .site-header-inner {
+        padding: 0 1rem;
     }
 
     .description {
@@ -627,40 +799,108 @@ footer a:hover {
     margin-top: 2.5rem;
 }
 
-/* === DEPOT SECTION (Parqet-Link-Karte) === */
+/* === DEPOT SECTION (v3.0): Parqet-Iframe mit Klick-to-Load === */
 .depot {
     margin-bottom: 4rem;
 }
 
-.depot-card {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    gap: 2rem;
-    flex-wrap: wrap;
-    padding: 2rem;
-    background: var(--bg-card);
-    border: 1px solid rgba(0, 166, 147, 0.35);
-    border-left: 4px solid var(--mint);
-    border-radius: 12px;
+.depot-head {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 1.5rem;
+    align-items: end;
+    margin-bottom: 1.5rem;
 }
 
-.depot-card h2 {
+.depot-head h2 {
+    font-size: 1.9rem;
+    font-weight: 700;
+    color: var(--text);
+    letter-spacing: -0.02em;
+    line-height: 1.15;
+}
+
+.depot-head p {
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+
+.depot-frame {
+    background: var(--bg-card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+}
+
+.depot-consent {
+    text-align: center;
+    padding: 3rem 1.25rem;
+    background: linear-gradient(180deg, var(--highlight) 0%, transparent 100%);
+}
+
+.depot-consent-label {
+    font-size: 0.8rem;
+    color: var(--text-dim);
+    margin-bottom: 0.4rem;
+}
+
+.depot-consent h3 {
     font-size: 1.35rem;
     font-weight: 700;
     color: var(--text);
-    margin-bottom: 0.4rem;
-    letter-spacing: -0.01em;
+    margin-bottom: 0.5rem;
 }
 
-.depot-card p {
+.depot-consent p {
+    max-width: 36em;
+    margin: 0 auto 1.25rem;
     color: var(--text-muted);
-    line-height: 1.7;
-    max-width: 560px;
+    font-size: 0.95rem;
 }
 
-.depot-card .btn {
-    white-space: nowrap;
+.depot-consent .btn {
+    font-family: inherit;
+}
+
+.depot-consent .depot-alt {
+    margin: 0.9rem auto 0;
+    font-size: 0.85rem;
+    color: var(--text-dim);
+}
+
+.depot-alt a {
+    color: var(--mint-dark);
+}
+
+.depot-bar {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+    padding: 0.6rem 1rem;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.875rem;
+}
+
+.depot-bar strong {
+    margin-right: auto;
+}
+
+.depot-bar button {
+    font: inherit;
+    font-size: 0.8rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text);
+    border-radius: 8px;
+    padding: 0.3rem 0.7rem;
+    cursor: pointer;
+}
+
+.depot-frame iframe {
+    display: block;
+    width: 100%;
+    height: 720px;
+    border: 0;
 }
 
 .depot-note {
@@ -670,9 +910,18 @@ footer a:hover {
     padding-left: 0.25rem;
 }
 
-@media (max-width: 600px) {
-    .depot-card {
-        padding: 1.5rem;
+@media (max-width: 760px) {
+    .site-nav {
+        display: none;
+    }
+    .site-yt {
+        margin-left: auto;
+    }
+    .depot-head {
+        grid-template-columns: 1fr;
+    }
+    .depot-frame iframe {
+        height: 560px;
     }
 }
 
