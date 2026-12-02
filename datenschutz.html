@@ -5,6 +5,17 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="robots" content="noindex, follow">
     <title>Datenschutzerklärung – Triple T</title>
+    <script>
+    // Theme vor dem ersten Rendern setzen (kein Aufblitzen): gespeicherte Wahl, sonst System-Einstellung.
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/svg+xml" href="favicon.svg">
     <link rel="icon" type="image/png" sizes="32x32" href="images/favicon-32.png">
@@ -65,6 +76,11 @@
         <h3>Rechtsgrundlagen der Datenverarbeitung</h3>
         <p>
             Sofern Sie in eine Datenverarbeitung eingewilligt haben (etwa durch das Aktivieren eingebetteter Videos), erfolgt die Verarbeitung auf Grundlage von Art. 6 Abs. 1 lit. a DSGVO. Im Übrigen verarbeiten wir Daten auf Grundlage unseres berechtigten Interesses an einer sicheren und effizienten Bereitstellung dieser Website gemäß Art. 6 Abs. 1 lit. f DSGVO.
+        </p>
+
+        <h3>Speicherung der Design-Einstellung (Hell/Dunkel)</h3>
+        <p>
+            Wenn Sie über den Umschalter oben rechts zwischen hellem und dunklem Design wechseln, wird Ihre Wahl ausschließlich lokal in Ihrem Browser gespeichert (localStorage, Eintrag „theme“). Es werden keine Cookies gesetzt und keine Daten an uns oder Dritte übertragen. Die Speicherung ist für die von Ihnen gewünschte Funktion unbedingt erforderlich (§ 25 Abs. 2 Nr. 2 TDDDG). Sie können den Eintrag jederzeit über die Einstellungen Ihres Browsers löschen.
         </p>
 
         <h2>4. Hosting</h2>
