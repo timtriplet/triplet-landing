@@ -4,6 +4,11 @@ Alle Änderungen an der Website werden hier dokumentiert.
 
 **Zählweise:** Bis Dezember 2026 liefen zwei Zählungen parallel in den Commit-Nachrichten (V1.x für HTML, V2.0–V2.6 für CSS). Ab Version 3.0 gibt es eine gemeinsame, fortlaufende Version pro Release: Commit-Präfix `v3.x` und ein Git-Tag `v3.x` auf dem Merge-Commit in `main`.
 
+## [3.1] – 2026-12
+
+### Hinzugefügt
+- Wiederverwendbare Vorlage für befristete Unterseiten (`geschenk/`), mit Ablaufdatum pro Seite.
+
 ## [3.0] – 2026-12
 
 ### Behoben
