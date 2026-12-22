@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Für Dich – Triple T</title>
+    <script>
+    // Theme vor dem ersten Rendern setzen (kein Aufblitzen): gespeicherte Wahl, sonst System-Einstellung.
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/geschenk/vorlage.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+    <header class="legal-header">
+        <a href="/" class="brand">Triple T</a>
+    </header>
+    <main id="gift" class="gift">
+        <noscript><p>Bitte aktiviere JavaScript, um diese Seite zu öffnen.</p></noscript>
+    </main>
+    <footer>
+        <p><a href="/">Startseite</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
+    </footer>
+    <script>
+    window.GESCHENK = {
+        expires: '2027-04-01', // TAKEDOWN: ab diesem Tag (Europe/Berlin) offline
+        // Inhalt ist mit dem Lösungswort verschlüsselt (AES-GCM, Schlüssel per PBKDF2)
+        salt: 'FOk3/Gk4lY/mJcEa61wgjw==',
+        iv: 'ACP5NPIwHuYr/Rs5',
+        data: 'PNqXe9tokViQCBwmbpnq6QJQfteakMgU9eBhZGRULC78vUPAps/sgECmTZfGGhMuXLmEXvZCQqABRNZCvDDbIMxKgqlD25WzhDZNNGapE0Pul6H0hlcpT5/RqWKvjqajujj/2yrcKSLgzhK8e+AXFbvbac3+lpkZTvvyD4GC5hdwmBCnYqxPJJbDBXVXF9ufzhHllS1H2s0nDGRg4IM7VIlU0mlrzpI+WawsdlivLsc8JZz+FacQ9MiWr2ByCLETW0q4hWgfGlEy8jJBCa4/+mbKf028gyDTo66ersUPMpleh8kYk/oApg02pXwc+Jid5gNqno0cVyrim6wQN6Cb4LJkwfXRiSXp+wTzwcwjtYbJSSZ3TqSq1i/MyEW50AMWuzPO7S/JLBXZxZQ79iW0vt63tynk70U26Fb46/KwWysNuJ6C4kQfJKbnaBE/X1YXO8nP70sr5dL0lZgXwAtVMV57TEXrnI4YicTkrsW5NMUnWAziidlsCP+dygLoqmInjUwVuu+dknWRCv1jT0n2h/aQY8pSmo/sZ8gV'
+    };
+    </script>
+    <script src="/geschenk/vorlage.js"></script>
+</body>
+</html>

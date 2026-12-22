@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Für Dich – Triple T</title>
+    <script>
+    // Theme vor dem ersten Rendern setzen (kein Aufblitzen): gespeicherte Wahl, sonst System-Einstellung.
+    (function () {
+        var t = null;
+        try { t = localStorage.getItem('theme'); } catch (e) {}
+        if (t !== 'dark' && t !== 'light') {
+            t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+        }
+        document.documentElement.setAttribute('data-theme', t);
+    })();
+    </script>
+    <link rel="stylesheet" href="/css/style.css">
+    <link rel="stylesheet" href="/geschenk/vorlage.css">
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+</head>
+<body>
+    <header class="legal-header">
+        <a href="/" class="brand">Triple T</a>
+    </header>
+    <main id="gift" class="gift">
+        <noscript><p>Bitte aktiviere JavaScript, um diese Seite zu öffnen.</p></noscript>
+    </main>
+    <footer>
+        <p><a href="/">Startseite</a> · <a href="/impressum.html">Impressum</a> · <a href="/datenschutz.html">Datenschutz</a></p>
+    </footer>
+    <script>
+    window.GESCHENK = {
+        expires: '2027-07-01', // TAKEDOWN: ab diesem Tag (Europe/Berlin) offline
+        // Inhalt ist mit dem Lösungswort verschlüsselt (AES-GCM, Schlüssel per PBKDF2)
+        salt: '5dBZ9XVRvokNQIQYiTYgJw==',
+        iv: 'y84qzHl36sqyBq6m',
+        data: 'DAEdaeRAidJ8YCsd/HPq3xr6eRX/5M03kak0Ks6vL909i48WmH4w3DPi5X0BPY/j+92u29v3/kVzZO0HJomsW66SKa1maQXhemPrtqU6qaojbXMU32Voc8ySXoQ0L+lLxmqUSITidKaHSbM1AFHvTagDoG6FyEBLu9pyQYLsGg5Jbz7RqvTLcIQOxETLRp6ahnbHtbKVTa0XPGZEWWT822bHxvlgzxOzHldUyTLMmyH4997BuR4kMZuyBiEpepk5hjnpy5jmjXQUFuCUbj88EIFx7vd20u0/LwTPOG+hoRH4r7fYyJe1IUkP/XYRerJMrXzf2OEDXdWrq1LZNIDXKb2G6eQN9bTm7/FrXamNCkqA9QSwyETyyseFMUUnZ101WoTJBSL1aFgZtUc='
+    };
+    </script>
+    <script src="/geschenk/vorlage.js"></script>
+</body>
+</html>
